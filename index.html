@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mesl-parallel-parking-inside-of-the-house-1</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#6b7280;--bd:#d9dce1;--card:#fff;--acc:#2563eb;--ok:#16a34a;--bad:#dc2626;--orange:#ea8a00;--purple:#a855f7}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#e8e8ea;--mut:#9aa0aa;--bd:#2f3340;--card:#1a1c21;--acc:#6ea0ff;--ok:#4ade80;--bad:#f87171;--orange:#fb9a3c;--purple:#c084fc}}
+@media print{:root{--bg:#fff;--fg:#000;--mut:#444;--bd:#bbb;--card:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{max-width:780px;margin:0 auto;padding:12px 14px 4px;text-align:center}
+h1{font-size:1.25rem;margin:0 0 2px}
+.sub{color:var(--mut);font-size:.8rem}
+main{max-width:780px;margin:0 auto;padding:6px 14px 60px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tb{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:5px 12px}
+.tb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tb:disabled{opacity:.45;cursor:default}
+.tb:active:not(:disabled){filter:brightness(.9)}
+.meta{color:var(--mut);font-size:.8rem;margin-bottom:6px}
+.fq-muted{color:var(--mut);font-size:.85rem}
+.fq-center{text-align:center}
+.fq-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.fq-rl{min-width:90px;color:var(--mut);font-size:.85rem}
+.fq-h{margin:12px 0 2px;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.fq-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:.85rem;height:1.6em;margin:6px 0}
+.fq-hl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fq-timer{flex:none;min-width:12ch;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fq-strip{display:flex;gap:1px;align-items:flex-end;height:10px;margin:4px 0}
+.fq-strip div{flex:1;border-radius:1px;background:var(--bd);height:6px}
+.fq-qbox{margin:10px 0}
+.fq-qbox p,.fq-sol p,.fq-btn p{margin:.4em 0}
+.fq-btn{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;margin:5px 0;padding:10px 12px;min-height:44px;border:1px solid var(--bd);border-radius:8px;background:transparent;line-height:1.35;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none}
+.fq-btn strong{flex:none}
+.fq-btn>span{flex:1;min-width:0}
+.fq-btn:disabled{opacity:1;cursor:default}
+.fq-btn.pick{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.fq-btn.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.fq-btn.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.fq-res{margin:8px 0;font-weight:600}.fq-res.good{color:var(--ok)}.fq-res.nope{color:var(--bad)}
+.fq-sol{margin-top:6px;border-top:1px dashed var(--bd);padding-top:6px}
+.fq-sol summary,details>summary{cursor:pointer}
+.fq-sol summary{color:var(--acc)}
+.fq-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:4px 0}
+.fq-nav button{width:100%;min-width:0;margin:0;padding:6px 0;min-height:38px;text-align:center;font-variant-numeric:tabular-nums;border:1px solid var(--bd);border-radius:6px;background:transparent}
+.fq-nav button.todo{border-style:dashed;color:var(--mut)}
+.fq-nav button.skip{border:1px dashed var(--orange);color:var(--orange)}
+.fq-nav button.pick{background:var(--acc);border-color:var(--acc);color:#fff}
+.fq-nav button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.fq-nav button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.fq-nav button.cur{outline:2px solid var(--acc);outline-offset:1px}
+.fq-notice{border:1px solid var(--orange);border-radius:6px;padding:8px 10px;margin:10px 0}
+.fq-combo{display:flex;align-items:center;gap:8px;min-height:1.8em;margin:4px 0;font-variant-numeric:tabular-nums;transform-origin:left center}
+.fq-combo b{font-size:1.15em}
+.fq-combo.hot b{color:var(--orange)}
+.fq-combo.fire b{color:var(--bad)}
+.fq-combo.max b{color:var(--purple)}
+.fq-combo.pop{animation:cpop .35s ease-out}
+.fq-combo.lost{animation:cshake .4s}
+.fq-combo.lost b{color:var(--bad)}
+@keyframes cpop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes cshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fq-combo{animation:none!important}}
+.fl-time{font-variant-numeric:tabular-nums;font-weight:600;margin:10px 0 2px}
+.fl-bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin:2px 0 6px}
+.fl-bar div{height:100%;width:100%;background:var(--acc)}
+.fq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;flex:1;min-width:0}
+.fq-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 9px;min-width:0;overflow:hidden;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+.fq-card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.fq-ct{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem}
+.fq-cd{font-size:.7rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fq-stats{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.fq-stat{text-align:center}
+.fq-stat b{display:block;font-size:1.3rem}
+.fq-setup{margin-top:10px}
+.fq-setup input[type=number]{width:84px;padding:4px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card)}
+.fq-setup select{padding:4px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card)}
+.fq-qc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:12px 0}
+.th{font-size:1.05rem;margin:22px 0 0;padding-bottom:4px;border-bottom:2px solid var(--acc)}
+table{border-collapse:collapse;margin:.4em 0}td,th{border:1px solid var(--bd);padding:3px 8px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+footer{max-width:780px;margin:0 auto;padding:0 14px 16px;color:var(--mut);font-size:.8rem}
+.ban-wrap{display:flex;justify-content:center;max-width:780px;margin:0 auto;padding:14px 14px 0}
+.ban{font:clamp(6px,3vw,14px)/1.05 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow:hidden;width:fit-content;max-width:100%;margin:0;padding:0;text-align:left;background-image:linear-gradient(90deg,#e93147,#ec7500);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.cols main.read{column-count:2;column-gap:16px}
+body.cols .fq-qc{break-inside:avoid}
+@media print{.noprint,.fq-head,.fq-strip,footer{display:none}body{font-size:11pt}.fq-qc{break-inside:avoid}.fq-sol summary{color:#000}.th{break-after:avoid}}
+</style></head><body>
+<div class="ban-wrap"><pre class="ban">███████╗███████╗███╗   ██╗██████╗ ██╗███████╗
+██╔════╝██╔════╝████╗  ██║██╔══██╗██║██╔════╝
+█████╗  █████╗  ██╔██╗ ██║██████╔╝██║███████╗
+██╔══╝  ██╔══╝  ██║╚██╗██║██╔══██╗██║╚════██║
+██║     ███████╗██║ ╚████║██║  ██║██║███████║
+╚═╝     ╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝╚══════╝
+                                 - C.D. ZASPA</pre></div>
+<header><h1>mesl-parallel-parking-inside-of-the-house-1</h1><div class="sub">55 questions in the bank &middot; made 2026-12-08</div></header>
+<main id="app"></main>
+<footer>Pick a mode and how many questions you want; each new set uses questions you have not seen yet this round, and when the bank runs out a new round starts. Practice: tap a choice to see the answer (combo streak and win rate count here). Exam: answer everything, then Submit. Flash: timed guess, then the answer, then it moves on by itself. Read: answers and solutions shown. Your progress is saved on this device, so a reload will not lose it. Formulas need internet.</footer>
+<script>
+var DATA=[{"t":"algebra","q":"\u003cp>What is the sum of all integers from $1$ to $50$?\u003c/p>","c":[["A","$1225$"],["B","$1250$"],["C","$1275$"],["D","$1326$"]],"a":"C","s":"\u003cp>$S = \\dfrac{n(a_1 + a_n)}{2} = \\dfrac{50(1 + 50)}{2} = 1275$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($1275$)\u003c/p>"},{"t":"algebra","q":"\u003cp>How many three-digit numbers, not beginning with zero, can be formed from the digits $0, 2, 4, 6,$ and $8$ if (a) no digit is repeated? (b) repetitions are allowed?\u003c/p>","c":[["A","(a) $64$; (b) $100$"],["B","(a) $48$; (b) $125$"],["C","(a) $48$; (b) $100$"],["D","(a) $60$; (b) $125$"]],"a":"C","s":"\u003cp>The hundreds digit cannot be $0$, so it has $4$ choices.\u003c/p>\u003cp>(a) No repetition: $4 \\times 4 \\times 3 = 48$\u003c/p>\u003cp>(b) Repetition allowed: $4 \\times 5 \\times 5 = 100$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ((a) $48\\text{ ways}$; (b) $100\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A cask containing $30$ liters of wine was emptied of one-fourth of its contents and then filled with water. If this is done $4$ times, how many liters of wine remain in the cask?\u003c/p>","c":[["A","$7.12\\text{ L}$"],["B","$9.49\\text{ L}$"],["C","$12.66\\text{ L}$"],["D","$16.88\\text{ L}$"]],"a":"B","s":"\u003cp>Each operation leaves $\\frac{3}{4}$ of the wine, because the cask is refilled with water to the same volume.\u003c/p>\u003cp>$30\\left(\\dfrac{3}{4}\\right)^4 = 30\\left(\\dfrac{81}{256}\\right) = 9.492\\text{ L}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($9.49\\text{ L}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A thief is $48$ of his own leaps ahead of a policeman. The thief takes $5$ leaps while the policeman takes $4$, but $3$ leaps of the policeman equal $4$ leaps of the thief. How many leaps will the policeman make before catching the thief?\u003c/p>","c":[["A","$432\\text{ leaps}$"],["B","$576\\text{ leaps}$"],["C","$720\\text{ leaps}$"],["D","$144\\text{ leaps}$"]],"a":"B","s":"\u003cp>Let one thief leap $= 1$ unit. Then one policeman leap $= \\frac{4}{3}$ units.\u003c/p>\u003cp>In one cycle the thief covers $5$ units and the policeman covers $4\\left(\\frac{4}{3}\\right) = \\frac{16}{3}$ units, a net gain of $\\frac{1}{3}$ unit.\u003c/p>\u003cp>Cycles needed $= 48 / \\frac{1}{3} = 144$.\u003c/p>\u003cp>Policeman leaps $= 144 \\times 4 = 576$ (the thief makes $144 \\times 5 = 720$).\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($576\\text{ leaps}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>If A was three times as old as B $6$ years ago, and A will be twice as old as B $6$ years hence, find their present ages.\u003c/p>","c":[["A","A is $30$ and B is $12$"],["B","A is $36$ and B is $15$"],["C","A is $42$ and B is $18$"],["D","A is $48$ and B is $21$"]],"a":"C","s":"\u003cp>Let $A$ and $B$ be the present ages.\u003c/p>\u003cp>$A - 6 = 3(B - 6) \\Rightarrow A = 3B - 12$\u003c/p>\u003cp>$A + 6 = 2(B + 6) \\Rightarrow A = 2B + 6$\u003c/p>\u003cp>Equating: $3B - 12 = 2B + 6 \\Rightarrow B = 18$ and $A = 42$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C (A is $42\\text{ years}$ old and B is $18\\text{ years}$ old)\u003c/p>"},{"t":"algebra","q":"\u003cp>How many three-digit numbers, each less than $600$, can be formed from the digits $2, 4, 5, 7,$ and $9$ if (a) no digit is repeated? (b) repetitions are allowed?\u003c/p>","c":[["A","(a) $36$; (b) $75$"],["B","(a) $60$; (b) $125$"],["C","(a) $48$; (b) $100$"],["D","(a) $36$; (b) $125$"]],"a":"A","s":"\u003cp>For a number below $600$, the hundreds digit must be $2$, $4$, or $5$, which gives $3$ choices.\u003c/p>\u003cp>(a) No repetition: $3 \\times 4 \\times 3 = 36$\u003c/p>\u003cp>(b) Repetition allowed: $3 \\times 5 \\times 5 = 75$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ((a) $36\\text{ ways}$; (b) $75\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>In how many ways can one select $3$ physics books and $2$ chemistry books from $8$ physics books and $6$ chemistry books, all different?\u003c/p>","c":[["A","$56\\text{ ways}$"],["B","$2002\\text{ ways}$"],["C","$1680\\text{ ways}$"],["D","$840\\text{ ways}$"]],"a":"D","s":"\u003cp>$C(8,3) \\times C(6,2) = 56 \\times 15 = 840$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($840\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Find the number of ways three $10$-peso coins, four $5$-peso coins, and five $1$-peso coins can be distributed to $12$ children if each gets one coin.\u003c/p>","c":[["A","$479{,}001{,}600\\text{ ways}$"],["B","$27{,}720\\text{ ways}$"],["C","$13{,}860\\text{ ways}$"],["D","$55{,}440\\text{ ways}$"]],"a":"B","s":"\u003cp>There are $12$ coins for $12$ children, so this is a permutation of coins with repeats.\u003c/p>\u003cp>$\\dfrac{12!}{3!\\,4!\\,5!} = \\dfrac{479{,}001{,}600}{17{,}280} = 27{,}720$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($27{,}720\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The dimensions (in meters) of a rectangular box are in arithmetic progression with a common difference of $3$. If the volume is $80\\text{ m}^3$, find the dimensions.\u003c/p>","c":[["A","$1\\text{ m},\\ 4\\text{ m},\\ 7\\text{ m}$"],["B","$4\\text{ m},\\ 7\\text{ m},\\ 10\\text{ m}$"],["C","$2\\text{ m},\\ 5\\text{ m},\\ 8\\text{ m}$"],["D","$3\\text{ m},\\ 6\\text{ m},\\ 9\\text{ m}$"]],"a":"C","s":"\u003cp>Let the dimensions be $a - 3$, $a$, $a + 3$.\u003c/p>\u003cp>$a(a^2 - 9) = 80 \\Rightarrow a^3 - 9a - 80 = 0$\u003c/p>\u003cp>Testing $a = 5$: $125 - 45 - 80 = 0$ ✓\u003c/p>\u003cp>Dimensions: $2\\text{ m}$, $5\\text{ m}$, $8\\text{ m}$. Check: $2 \\times 5 \\times 8 = 80$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($2\\text{ m},\\ 5\\text{ m},\\ 8\\text{ m}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>It is between $4$ and $5$ o'clock, and in $15$ minutes the minute hand will be as much after the hour hand as it is now behind it. What is the time?\u003c/p>","c":[["A","$4{:}13\\tfrac{1}{11}$"],["B","$4{:}15\\tfrac{5}{11}$"],["C","$4{:}14\\tfrac{4}{11}$"],["D","$4{:}16\\tfrac{4}{11}$"]],"a":"C","s":"\u003cp>Let the time be $m$ minutes past $4$. Measure positions in minute marks, where the hour hand is at $20 + m/12$.\u003c/p>\u003cp>Now, the minute hand is behind the hour hand by $20 + \\dfrac{m}{12} - m = 20 - \\dfrac{11m}{12}$.\u003c/p>\u003cp>After $15$ minutes, the minute hand is ahead by $(m + 15) - \\left[20 + \\dfrac{m + 15}{12}\\right] = \\dfrac{11(m + 15)}{12} - 20$.\u003c/p>\u003cp>Equating: $\\dfrac{11(m + 15)}{12} - 20 = 20 - \\dfrac{11m}{12} \\Rightarrow 22m + 165 = 480 \\Rightarrow m = \\dfrac{315}{22} = 14\\tfrac{7}{22}\\text{ min}$\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed time is $4{:}14\\tfrac{7}{22}$ ($\\approx 14.32\\text{ min}$ past $4$). The keyed value $14\\tfrac{4}{11}$ ($\\approx 14.36\\text{ min}$) is within 1%, so the key is retained.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C (keyed; computed $\\approx 4{:}14.32$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A pendulum is brought to rest by air resistance, each swing being $9/10$ as much as the preceding one. If the first swing is $50\\text{ cm}$ long, what is the total distance traveled before coming to rest?\u003c/p>","c":[["A","$450\\text{ cm}$"],["B","$495\\text{ cm}$"],["C","$550\\text{ cm}$"],["D","$500\\text{ cm}$"]],"a":"D","s":"\u003cp>The swings form an infinite geometric series with $a_1 = 50$ and $r = 0.9$.\u003c/p>\u003cp>$S_\\infty = \\dfrac{a_1}{1 - r} = \\dfrac{50}{1 - 0.9} = 500\\text{ cm}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($500\\text{ cm}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Seven children join hands. In how many ways can they form (a) a circle? (b) a line?\u003c/p>","c":[["A","(a) $5040$; (b) $720$"],["B","(a) $720$; (b) $720$"],["C","(a) $720$; (b) $5040$"],["D","(a) $360$; (b) $5040$"]],"a":"C","s":"\u003cp>(a) Circular permutation: $(7-1)! = 720$\u003c/p>\u003cp>(b) Linear permutation: $7! = 5040$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ((a) $720\\text{ ways}$; (b) $5040\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>In how many ways can a committee of $5$ be selected from $11$ people?\u003c/p>","c":[["A","$55\\text{ ways}$"],["B","$330\\text{ ways}$"],["C","$462\\text{ ways}$"],["D","$55{,}440\\text{ ways}$"]],"a":"C","s":"\u003cp>$C(11,5) = \\dfrac{11!}{5!\\,6!} = 462$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($462\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The perimeter of a rectangular garden is $46\\text{ m}$ and its diagonal is $17\\text{ m}$. Find the area of the rectangle.\u003c/p>","c":[["A","$105\\text{ m}^2$"],["B","$120\\text{ m}^2$"],["C","$112\\text{ m}^2$"],["D","$135\\text{ m}^2$"]],"a":"B","s":"\u003cp>Perimeter: $2(l + w) = 46 \\Rightarrow l + w = 23$\u003c/p>\u003cp>Diagonal: $l^2 + w^2 = 17^2 = 289$\u003c/p>\u003cp>$(l + w)^2 = l^2 + w^2 + 2lw \\Rightarrow 529 = 289 + 2lw \\Rightarrow lw = 120$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($120\\text{ m}^2$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Three boys and three girls form a circle with boys and girls alternating. In how many ways can they form (a) a circle? (b) a line with boys and girls alternating?\u003c/p>","c":[["A","(a) $12$; (b) $72$"],["B","(a) $6$; (b) $72$"],["C","(a) $12$; (b) $36$"],["D","(a) $72$; (b) $12$"]],"a":"A","s":"\u003cp>(a) Seat the boys around the circle in $(3-1)! = 2$ ways. The girls then fill the $3$ gaps in $3! = 6$ ways. Total: $2 \\times 6 = 12$.\u003c/p>\u003cp>(b) In a line, either sex can start (2 patterns). Each pattern has $3!$ boy arrangements and $3!$ girl arrangements.\u003c/p>\u003cp>$2 \\times 3! \\times 3! = 72$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ((a) $12\\text{ ways}$; (b) $72\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>If one-third of the air in a tank is removed by each stroke of an air pump, find the fractional part of the air remaining after $5$ strokes.\u003c/p>","c":[["A","$\\dfrac{16}{81}$"],["B","$\\dfrac{1}{243}$"],["C","$\\dfrac{32}{243}$"],["D","$\\dfrac{80}{243}$"]],"a":"C","s":"\u003cp>Each stroke leaves $\\frac{2}{3}$ of the air, so the remainder is a geometric sequence.\u003c/p>\u003cp>$\\left(\\dfrac{2}{3}\\right)^5 = \\dfrac{32}{243} = 0.1317$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($\\dfrac{32}{243} \\approx 0.1317$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The safe load of a horizontal beam varies jointly as its width and the square of its depth, and inversely as its length. If a beam $100\\text{ mm}$ wide, $200\\text{ mm}$ deep, and $4\\text{ m}$ long supports $8{,}000\\text{ N}$, find the safe length of a beam $150\\text{ mm}$ wide, $250\\text{ mm}$ deep, supporting $12{,}000\\text{ N}$.\u003c/p>","c":[["A","$4.5\\text{ m}$"],["B","$8.0\\text{ m}$"],["C","$6.25\\text{ m}$"],["D","$9.375\\text{ m}$"]],"a":"C","s":"\u003cp>$S = \\dfrac{kwd^2}{L}$\u003c/p>\u003cp>$8000 = \\dfrac{k(100)(200)^2}{4} \\Rightarrow k = 0.008$\u003c/p>\u003cp>$L = \\dfrac{kwd^2}{S} = \\dfrac{0.008(150)(250)^2}{12000} = 6.25\\text{ m}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($6.25\\text{ m}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>In an exam, a student must answer $8$ out of $12$ questions. In how many ways can the student choose?\u003c/p>","c":[["A","$495\\text{ ways}$"],["B","$792\\text{ ways}$"],["C","$3960\\text{ ways}$"],["D","$19{,}958{,}400\\text{ ways}$"]],"a":"A","s":"\u003cp>$C(12,8) = C(12,4) = \\dfrac{12 \\times 11 \\times 10 \\times 9}{24} = 495$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($495\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>In how many ways can $4$ persons be seated in a row where there are $8$ seats?\u003c/p>","c":[["A","$1680\\text{ ways}$"],["B","$840\\text{ ways}$"],["C","$70\\text{ ways}$"],["D","$4096\\text{ ways}$"]],"a":"A","s":"\u003cp>Order matters, so this is a permutation of 8 seats taken 4 at a time.\u003c/p>\u003cp>$P(8,4) = 8 \\times 7 \\times 6 \\times 5 = 1680$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($1680\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>What is the 4th term of the expansion of $(e^x + e^{-x})^6$?\u003c/p>","c":[["A","$20$"],["B","$15e^{2x}$"],["C","$20e^x$"],["D","$6e^{4x}$"]],"a":"A","s":"\u003cp>The $(r+1)$th term of $(a+b)^n$ is $\\binom{n}{r}a^{n-r}b^r$. For the 4th term, $r = 3$.\u003c/p>\u003cp>$T_4 = \\binom{6}{3}(e^x)^3(e^{-x})^3 = 20\\,e^{3x}e^{-3x} = 20$\u003c/p>\u003cp>Choice B is the 3rd term, $\\binom{6}{2}e^{4x}e^{-2x} = 15e^{2x}$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($20$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A rabbit is $60$ of its own leaps ahead of a hound. The rabbit takes $4$ leaps while the hound takes $3$, but $2$ leaps of the hound equal $3$ leaps of the rabbit. How many leaps will the rabbit take before being caught?\u003c/p>","c":[["A","$240\\text{ leaps}$"],["B","$360\\text{ leaps}$"],["C","$720\\text{ leaps}$"],["D","$480\\text{ leaps}$"]],"a":"D","s":"\u003cp>Let one rabbit leap $= 1$ unit. Then one hound leap $= 1.5$ units.\u003c/p>\u003cp>In the time the rabbit takes $4$ leaps ($4$ units), the hound covers $3(1.5) = 4.5$ units, a net gain of $0.5$ unit per cycle.\u003c/p>\u003cp>Initial lead $= 60$ units, so cycles needed $= 60 / 0.5 = 120$.\u003c/p>\u003cp>Rabbit leaps $= 120 \\times 4 = 480$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($480\\text{ leaps}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>In how many ways can an organization of $20$ members choose a President, Vice-President, Secretary, and Treasurer if no member holds more than one office?\u003c/p>","c":[["A","$4845\\text{ ways}$"],["B","$116{,}280\\text{ ways}$"],["C","$160{,}000\\text{ ways}$"],["D","$116{,}820\\text{ ways}$"]],"a":"B","s":"\u003cp>The offices are distinct, so order matters.\u003c/p>\u003cp>$P(20,4) = 20 \\times 19 \\times 18 \\times 17 = 116{,}280$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($116{,}280\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>How many three-digit numbers can be formed from the digits $1, 3, 5, 7,$ and $8$ if (a) no digit is repeated? (b) repetitions are allowed?\u003c/p>","c":[["A","(a) $125$; (b) $60$"],["B","(a) $60$; (b) $125$"],["C","(a) $120$; (b) $125$"],["D","(a) $60$; (b) $100$"]],"a":"B","s":"\u003cp>(a) No repetition: $5 \\times 4 \\times 3 = 60$\u003c/p>\u003cp>(b) Repetition allowed: $5 \\times 5 \\times 5 = 125$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ((a) $60\\text{ ways}$; (b) $125\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>How many volleyball teams of $6$ players can be formed from $14$ players? How many of these will include the team captain?\u003c/p>","c":[["A","$3003$ teams; $1716$ with the captain"],["B","$3003$ teams; $1287$ with the captain"],["C","$2002$ teams; $1287$ with the captain"],["D","$3003$ teams; $715$ with the captain"]],"a":"B","s":"\u003cp>Total teams: $C(14,6) = 3003$\u003c/p>\u003cp>Teams including the captain: choose the other $5$ from the remaining $13$.\u003c/p>\u003cp>$C(13,5) = 1287$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($3003\\text{ teams}$; $1287\\text{ teams}$ include the captain)\u003c/p>"},{"t":"algebra","q":"\u003cp>The kinetic energy of a flywheel varies jointly as the square of its radius and the square of its angular speed. If a flywheel of radius $1.0\\text{ m}$ rotating at $2\\text{ rev/s}$ has a kinetic energy of $500\\text{ N·m}$, find the kinetic energy when the radius is $1.5\\text{ m}$ and speed is $4\\text{ rev/s}$.\u003c/p>","c":[["A","$2000\\text{ N·m}$"],["B","$4500\\text{ N·m}$"],["C","$3000\\text{ N·m}$"],["D","$9000\\text{ N·m}$"]],"a":"B","s":"\u003cp>$KE = kr^2\\omega^2$\u003c/p>\u003cp>$500 = k(1.0)^2(2)^2 \\Rightarrow k = 125$\u003c/p>\u003cp>$KE = 125(1.5)^2(4)^2 = 125(2.25)(16) = 4500\\text{ N·m}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($4500\\text{ N·m}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>In how many ways can ₱1,000 be made up using both ₱20 and ₱50 bills?\u003c/p>","c":[["A","$9\\text{ ways}$"],["B","$10\\text{ ways}$"],["C","$8\\text{ ways}$"],["D","$11\\text{ ways}$"]],"a":"A","s":"\u003cp>Let $a$ be the number of ₱20 bills and $b$ the number of ₱50 bills.\u003c/p>\u003cp>$20a + 50b = 1000 \\Rightarrow 2a + 5b = 100$\u003c/p>\u003cp>Since $5b$ must be even, $b$ is even. Using both bills requires $a \\ge 1$ and $b \\ge 1$.\u003c/p>\u003cp>$b = 2, 4, 6, \\ldots, 18$ gives $a = 45, 40, 35, \\ldots, 5$. The case $b = 20$ gives $a = 0$, which is excluded.\u003c/p>\u003cp>Number of ways $= 9$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($9\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>There are $15$ rows of cans in a display. If there is $1$ can in the top row, $3$ in the second, $5$ in the third, and so on, how many cans are in the 15th row and how many cans in all are there?\u003c/p>","c":[["A","$27\\text{ cans}$ (15th row) and $225\\text{ cans}$ in all"],["B","$29\\text{ cans}$ (15th row) and $225\\text{ cans}$ in all"],["C","$29\\text{ cans}$ (15th row) and $240\\text{ cans}$ in all"],["D","$31\\text{ cans}$ (15th row) and $256\\text{ cans}$ in all"]],"a":"B","s":"\u003cp>The rows form an AP with $a_1 = 1$, $d = 2$.\u003c/p>\u003cp>$a_{15} = 1 + 14(2) = 29$\u003c/p>\u003cp>$S_{15} = \\dfrac{15(1 + 29)}{2} = 225$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($29\\text{ cans}$ and $225\\text{ cans}$ in all)\u003c/p>"},{"t":"algebra","q":"\u003cp>A runs around a circular track in $45$ seconds and B in $30$ seconds. Ten seconds after A starts, B starts from the same point in the same direction. After how many seconds from B's start will they be together?\u003c/p>","c":[["A","$15\\text{ s}$"],["B","$25\\text{ s}$"],["C","$30\\text{ s}$"],["D","$20\\text{ s}$"]],"a":"D","s":"\u003cp>When B starts, A is already $\\frac{10}{45}$ of a lap ahead.\u003c/p>\u003cp>B gains on A at $\\dfrac{1}{30} - \\dfrac{1}{45} = \\dfrac{1}{90}\\text{ lap/s}$.\u003c/p>\u003cp>Time to close the gap: $t = \\dfrac{10/45}{1/90} = 20\\text{ s}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($20\\text{ seconds}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The difference of the cubes of two positive numbers is $1{,}387$ and the cube of their difference is $1$. Find the numbers.\u003c/p>","c":[["A","$20$ and $21$"],["B","$22$ and $23$"],["C","$21$ and $22$"],["D","$19$ and $20$"]],"a":"C","s":"\u003cp>$(x - y)^3 = 1 \\Rightarrow x - y = 1 \\Rightarrow y = x - 1$\u003c/p>\u003cp>$x^3 - (x - 1)^3 = 3x^2 - 3x + 1 = 1387 \\Rightarrow x^2 - x - 462 = 0$\u003c/p>\u003cp>$x = \\dfrac{1 + \\sqrt{1849}}{2} = \\dfrac{1 + 43}{2} = 22$ and $y = 21$.\u003c/p>\u003cp>Check: $22^3 - 21^3 = 10648 - 9261 = 1387$ ✓\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($21$ and $22$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Two copies of a Thermodynamics book, $3$ copies of a Fluid Mechanics book, and $4$ copies of a Machine Design book have identical covers per subject. In how many ways can they be arranged on a shelf?\u003c/p>","c":[["A","$362{,}880\\text{ ways}$"],["B","$2520\\text{ ways}$"],["C","$504\\text{ ways}$"],["D","$1260\\text{ ways}$"]],"a":"D","s":"\u003cp>This is a permutation with repeated items, with $9$ books in total.\u003c/p>\u003cp>$\\dfrac{9!}{2!\\,3!\\,4!} = \\dfrac{362{,}880}{288} = 1260$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($1260\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The horsepower a shaft transmits varies jointly as the cube of its diameter and its rpm. If a $60\\text{-mm}$ shaft transmits $180\\text{ hp}$ at $900\\text{ rpm}$, find (a) the horsepower transmitted by a $90\\text{-mm}$ shaft at $1{,}200\\text{ rpm}$, and (b) the rpm of a $40\\text{-mm}$ shaft transmitting $80\\text{ hp}$.\u003c/p>","c":[["A","(a) $540\\text{ hp}$; (b) $900\\text{ rpm}$"],["B","(a) $810\\text{ hp}$; (b) $900\\text{ rpm}$"],["C","(a) $1215\\text{ hp}$; (b) $1350\\text{ rpm}$"],["D","(a) $810\\text{ hp}$; (b) $1350\\text{ rpm}$"]],"a":"D","s":"\u003cp>$P = kd^3N$, so ratios may be used.\u003c/p>\u003cp>(a) $P = 180\\left(\\dfrac{90}{60}\\right)^3\\left(\\dfrac{1200}{900}\\right) = 180(3.375)(1.3333) = 810\\text{ hp}$\u003c/p>\u003cp>(b) $80 = 180\\left(\\dfrac{40}{60}\\right)^3\\left(\\dfrac{N}{900}\\right) \\Rightarrow \\dfrac{8}{27}\\cdot\\dfrac{N}{900} = \\dfrac{4}{9} \\Rightarrow N = 1350\\text{ rpm}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ((a) $810\\text{ hp}$; (b) $1350\\text{ rpm}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A jeweler has two gold alloys: one is $80\\%$ pure gold and the other is $50\\%$ pure gold. How many grams of each must be mixed to produce $120$ grams of $70\\%$ pure gold?\u003c/p>","c":[["A","$60\\text{ g}$ of $80\\%$ and $60\\text{ g}$ of $50\\%$"],["B","$90\\text{ g}$ of $80\\%$ and $30\\text{ g}$ of $50\\%$"],["C","$40\\text{ g}$ of $80\\%$ and $80\\text{ g}$ of $50\\%$"],["D","$80\\text{ g}$ of $80\\%$ and $40\\text{ g}$ of $50\\%$"]],"a":"D","s":"\u003cp>Let $x$ be the grams of the $80\\%$ alloy and $y$ the grams of the $50\\%$ alloy.\u003c/p>\u003cp>$x + y = 120$ and $0.80x + 0.50y = 0.70(120) = 84$\u003c/p>\u003cp>$0.80x + 0.50(120 - x) = 84 \\Rightarrow 0.30x = 24 \\Rightarrow x = 80,\\ y = 40$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($80\\text{ g}$ of the $80\\%$ alloy and $40\\text{ g}$ of the $50\\%$ alloy)\u003c/p>"},{"t":"algebra","q":"\u003cp>A and B run around a $200\\text{-meter}$ circular track. Running in opposite directions, they meet every $10$ seconds; running in the same direction, they meet every $50$ seconds. Find their rates.\u003c/p>","c":[["A","$12\\text{ m/s}$ and $8\\text{ m/s}$"],["B","$10\\text{ m/s}$ and $10\\text{ m/s}$"],["C","$14\\text{ m/s}$ and $6\\text{ m/s}$"],["D","$15\\text{ m/s}$ and $5\\text{ m/s}$"]],"a":"A","s":"\u003cp>Opposite directions: $(a + b)(10) = 200 \\Rightarrow a + b = 20$\u003c/p>\u003cp>Same direction: $(a - b)(50) = 200 \\Rightarrow a - b = 4$\u003c/p>\u003cp>Solving: $a = 12\\text{ m/s}$ and $b = 8\\text{ m/s}$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($12\\text{ m/s}$ and $8\\text{ m/s}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A company has $10$ Mechanical Engineers, $7$ Electrical Engineers, and $5$ Civil Engineers. How many committees of $3$ members (one from each department) can be formed?\u003c/p>","c":[["A","$22\\text{ committees}$"],["B","$70\\text{ committees}$"],["C","$350\\text{ committees}$"],["D","$1540\\text{ committees}$"]],"a":"C","s":"\u003cp>By the fundamental counting principle: $10 \\times 7 \\times 5 = 350$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($350\\text{ committees}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The electrical resistance of a wire varies directly as its length and inversely as the square of its diameter. If a wire $400\\text{ m}$ long and $8\\text{ mm}$ in diameter has a resistance of $0.2\\text{ ohm}$, find the length of a wire $16\\text{ mm}$ in diameter with a resistance of $0.3\\text{ ohm}$.\u003c/p>","c":[["A","$1200\\text{ m}$"],["B","$3200\\text{ m}$"],["C","$4800\\text{ m}$"],["D","$2400\\text{ m}$"]],"a":"D","s":"\u003cp>$R = \\dfrac{kL}{d^2}$\u003c/p>\u003cp>$0.2 = \\dfrac{k(400)}{8^2} \\Rightarrow k = 0.032$\u003c/p>\u003cp>$L = \\dfrac{Rd^2}{k} = \\dfrac{0.3(16^2)}{0.032} = 2400\\text{ m}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($2400\\text{ m}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>How many liters of $25\\%$ acid solution and $50\\%$ acid solution must be mixed to make $40$ liters of $35\\%$ acid solution?\u003c/p>","c":[["A","$16\\text{ L}$ of $25\\%$ and $24\\text{ L}$ of $50\\%$"],["B","$20\\text{ L}$ of $25\\%$ and $20\\text{ L}$ of $50\\%$"],["C","$24\\text{ L}$ of $25\\%$ and $16\\text{ L}$ of $50\\%$"],["D","$30\\text{ L}$ of $25\\%$ and $10\\text{ L}$ of $50\\%$"]],"a":"C","s":"\u003cp>Let $x$ be the liters of $25\\%$ solution and $y$ the liters of $50\\%$ solution.\u003c/p>\u003cp>$x + y = 40$ and $0.25x + 0.50y = 0.35(40) = 14$\u003c/p>\u003cp>$0.25x + 0.50(40 - x) = 14 \\Rightarrow 20 - 0.25x = 14 \\Rightarrow x = 24,\\ y = 16$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($24\\text{ L}$ of $25\\%$ solution and $16\\text{ L}$ of $50\\%$ solution)\u003c/p>"},{"t":"algebra","q":"\u003cp>Two numbers differ by $24$, and their arithmetic mean exceeds their positive geometric mean by $4$. Find the numbers.\u003c/p>","c":[["A","$8$ and $32$"],["B","$12$ and $36$"],["C","$16$ and $40$"],["D","$10$ and $34$"]],"a":"C","s":"\u003cp>Let the numbers be $x$ and $x + 24$.\u003c/p>\u003cp>$\\text{AM} = x + 12$ and $\\text{GM} = \\sqrt{x(x+24)}$\u003c/p>\u003cp>$x + 12 - \\sqrt{x^2 + 24x} = 4 \\Rightarrow \\sqrt{x^2 + 24x} = x + 8$\u003c/p>\u003cp>$x^2 + 24x = x^2 + 16x + 64 \\Rightarrow 8x = 64 \\Rightarrow x = 8$\u003c/p>\u003cp>The numbers are $8$ and $32$. Check: $\\text{AM} = 20$, $\\text{GM} = \\sqrt{256} = 16$, difference $= 4$.\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed numbers are $8$ and $32$, which match option A. The keyed option C ($16$ and $40$) gives $\\text{AM} = 28$ and $\\text{GM} \\approx 25.30$, a difference of about $2.70$, not $4$. C is retained only as the keyed answer.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C (keyed; computed $8$ and $32$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The sum of the squares of two consecutive positive integers is $313$. Find the integers.\u003c/p>","c":[["A","$11$ and $12$"],["B","$13$ and $14$"],["C","$10$ and $11$"],["D","$12$ and $13$"]],"a":"D","s":"\u003cp>Let the integers be $n$ and $n + 1$.\u003c/p>\u003cp>$n^2 + (n + 1)^2 = 313 \\Rightarrow n^2 + n - 156 = 0 \\Rightarrow (n - 12)(n + 13) = 0$\u003c/p>\u003cp>$n = 12$, so the integers are $12$ and $13$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($12$ and $13$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Six Mechanical Engineers and $7$ Civil Engineers will form a committee of $5$ composed of $3$ Mechanical Engineers and $2$ Civil Engineers. In how many ways can this be done?\u003c/p>","c":[["A","$420\\text{ ways}$"],["B","$41\\text{ ways}$"],["C","$840\\text{ ways}$"],["D","$126\\text{ ways}$"]],"a":"A","s":"\u003cp>$C(6,3) \\times C(7,2) = 20 \\times 21 = 420$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($420\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Find two positive numbers such that their sum multiplied by the sum of their squares is $2{,}925$, and their difference multiplied by the difference of their squares is $243$.\u003c/p>","c":[["A","$5$ and $8$"],["B","$6$ and $9$"],["C","$10.73$ and $7.03$"],["D","$12$ and $7$"]],"a":"B","s":"\u003cp>Let $s = x + y$ and $d = x - y$. Then $x^2 + y^2 = \\dfrac{s^2 + d^2}{2}$ and $x^2 - y^2 = sd$.\u003c/p>\u003cp>$s\\left(\\dfrac{s^2 + d^2}{2}\\right) = 2925 \\Rightarrow s^3 + sd^2 = 5850$\u003c/p>\u003cp>$d(sd) = sd^2 = 243$\u003c/p>\u003cp>$s^3 = 5850 - 243 = 5607 \\Rightarrow s \\approx 17.765$\u003c/p>\u003cp>$d^2 = \\dfrac{243}{17.765} \\approx 13.678 \\Rightarrow d \\approx 3.698$\u003c/p>\u003cp>$x = \\dfrac{s + d}{2} \\approx 10.73$ and $y = \\dfrac{s - d}{2} \\approx 7.03$\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed numbers are $\\approx 10.73$ and $\\approx 7.03$, which match option C. The keyed option B ($6$ and $9$) gives $(15)(117) = 1755$ and $(3)(45) = 135$, not $2925$ and $243$. B is retained only as the keyed answer.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B (keyed; computed $\\approx 10.73$ and $\\approx 7.03$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A man can walk $3\\text{ km}$ in the time it takes B to walk $4\\text{ km}$. A requires $5$ minutes longer than B to walk $1\\text{ km}$. Find their rates.\u003c/p>","c":[["A","A: $2\\text{ kph}$; B: $3\\text{ kph}$"],["B","A: $3\\text{ kph}$; B: $4\\text{ kph}$"],["C","A: $4\\text{ kph}$; B: $5\\text{ kph}$"],["D","A: $6\\text{ kph}$; B: $8\\text{ kph}$"]],"a":"B","s":"\u003cp>The rates are in the ratio $r_A : r_B = 3 : 4$. Let $r_A = 3k$ and $r_B = 4k$ in $\\text{km/h}$.\u003c/p>\u003cp>$\\dfrac{1}{3k} - \\dfrac{1}{4k} = \\dfrac{5}{60} \\Rightarrow \\dfrac{1}{12k} = \\dfrac{1}{12} \\Rightarrow k = 1$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B (A walks at $3\\text{ kph}$ and B walks at $4\\text{ kph}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A and B start at the same time from two towns $160\\text{ km}$ apart and travel toward each other. A travels at $12\\text{ kph}$ and B at $10\\text{ kph}$. If B rests for $1$ hour along the way, in how many hours will they meet?\u003c/p>","c":[["A","$7.73\\text{ hours}$"],["B","$7.27\\text{ hours}$"],["C","$8.18\\text{ hours}$"],["D","$8.73\\text{ hours}$"]],"a":"A","s":"\u003cp>Let $t$ be the total time until they meet. B travels only $t - 1$ hours.\u003c/p>\u003cp>$12t + 10(t - 1) = 160 \\Rightarrow 22t = 170 \\Rightarrow t = 7.727\\text{ h}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($7.73\\text{ hours}$ or $7\\tfrac{8}{11}\\text{ hours}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>The time required for a crane to lift a load varies directly with the weight and height lifted, and inversely as the motor's horsepower. If a $4\\text{-hp}$ motor takes $15$ seconds to lift $300\\text{ N}$ through $10\\text{ m}$, what horsepower is needed to lift $4{,}800\\text{ N}$ in $20$ seconds through $10\\text{ m}$?\u003c/p>","c":[["A","$48\\text{ hp}$"],["B","$24\\text{ hp}$"],["C","$36\\text{ hp}$"],["D","$96\\text{ hp}$"]],"a":"A","s":"\u003cp>$T = \\dfrac{kWh}{P}$\u003c/p>\u003cp>$15 = \\dfrac{k(300)(10)}{4} \\Rightarrow k = 0.02$\u003c/p>\u003cp>$P = \\dfrac{kWh}{T} = \\dfrac{0.02(4800)(10)}{20} = 48\\text{ hp}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($48\\text{ hp}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Determine $k$ so that the equation $9x^2 + kx + 4 = 0$ will have just one real solution.\u003c/p>","c":[["A","$6$"],["B","$12$"],["C","$18$"],["D","$36$"]],"a":"B","s":"\u003cp>A quadratic has exactly one real root when its discriminant is zero: $b^2 - 4ac = 0$.\u003c/p>\u003cp>$k^2 - 4(9)(4) = 0 \\Rightarrow k^2 = 144 \\Rightarrow k = \\pm 12$\u003c/p>\u003cp>The positive value $12$ appears among the choices.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($12$)\u003c/p>"},{"t":"algebra","q":"\u003cp>How many triangles are determined by $10$ points, no three collinear?\u003c/p>","c":[["A","$45\\text{ triangles}$"],["B","$120\\text{ triangles}$"],["C","$240\\text{ triangles}$"],["D","$720\\text{ triangles}$"]],"a":"B","s":"\u003cp>Each set of three points determines one triangle.\u003c/p>\u003cp>$C(10,3) = \\dfrac{10 \\times 9 \\times 8}{6} = 120$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($120\\text{ triangles}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Three numbers are in arithmetic progression. Their sum is $24$, and the sum of their squares is $200$. Find the numbers.\u003c/p>","c":[["A","$4,\\ 8,\\ 12$"],["B","$5,\\ 8,\\ 11$"],["C","$7,\\ 8,\\ 9$"],["D","$6,\\ 8,\\ 10$"]],"a":"D","s":"\u003cp>Let the numbers be $a - d$, $a$, $a + d$.\u003c/p>\u003cp>Sum: $3a = 24 \\Rightarrow a = 8$\u003c/p>\u003cp>Sum of squares: $(8-d)^2 + 64 + (8+d)^2 = 192 + 2d^2 = 200 \\Rightarrow d^2 = 4 \\Rightarrow d = \\pm 2$\u003c/p>\u003cp>The numbers are $6$, $8$, $10$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($6,\\ 8,\\ 10$)\u003c/p>"},{"t":"algebra","q":"\u003cp>An auditorium has $600$ seats arranged in rows with an equal number of seats per row. If $5$ more seats were placed in each row, there would be $4$ rows less. How many seats were in each row originally?\u003c/p>","c":[["A","$25\\text{ seats}$"],["B","$20\\text{ seats}$"],["C","$24\\text{ seats}$"],["D","$30\\text{ seats}$"]],"a":"A","s":"\u003cp>Let $s$ be the seats per row. Then the number of rows is $600/s$.\u003c/p>\u003cp>$(s + 5)\\left(\\dfrac{600}{s} - 4\\right) = 600 \\Rightarrow 600 - 4s + \\dfrac{3000}{s} - 20 = 600$\u003c/p>\u003cp>$-4s^2 - 20s + 3000 = 0 \\Rightarrow s^2 + 5s - 750 = 0 \\Rightarrow s = \\dfrac{-5 + 55}{2} = 25$\u003c/p>\u003cp>Check: $24$ rows originally, and $30 \\times 20 = 600$ ✓\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($25\\text{ seats}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A couple invites $6$ friends to dinner at a round table. How many seating arrangements can be made (a) if the couple sits side by side? (b) if the couple sits opposite each other? (c) if all $8$ sit anywhere?\u003c/p>","c":[["A","(a) $720$; (b) $1440$; (c) $5040$"],["B","(a) $1440$; (b) $720$; (c) $5040$"],["C","(a) $1440$; (b) $720$; (c) $720$"],["D","(a) $1440$; (b) $5040$; (c) $720$"]],"a":"B","s":"\u003cp>There are $8$ people in all.\u003c/p>\u003cp>(a) Treat the couple as one unit, giving $7$ units: $(7-1)! = 720$ circular arrangements. The couple can swap places in $2$ ways. Total: $720 \\times 2 = 1440$.\u003c/p>\u003cp>(b) Fix one partner. The other is then fixed directly opposite. The $6$ friends fill the remaining seats in $6! = 720$ ways.\u003c/p>\u003cp>(c) $(8-1)! = 5040$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ((a) $1440\\text{ ways}$; (b) $720\\text{ ways}$; (c) $5040\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>In how many ways can apples at ₱15 each and oranges at ₱10 each be bought for exactly ₱200 (buying at least one of each)?\u003c/p>","c":[["A","$4\\text{ ways}$"],["B","$5\\text{ ways}$"],["C","$6\\text{ ways}$"],["D","$7\\text{ ways}$"]],"a":"C","s":"\u003cp>Let $a$ be the number of apples and $b$ the number of oranges.\u003c/p>\u003cp>$15a + 10b = 200 \\Rightarrow 3a + 2b = 40$\u003c/p>\u003cp>$a$ must be even with $a \\ge 1$ and $b \\ge 1$: $(a, b) = (2, 17), (4, 14), (6, 11), (8, 8), (10, 5), (12, 2)$.\u003c/p>\u003cp>The case $a = 14$ gives $b = -1$, which is invalid.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($6\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A tank can be filled by two pipes in $3$ and $5$ hours, respectively, and emptied by a drain pipe in $4$ hours. How long will it take to fill the empty tank if all three pipes are open?\u003c/p>","c":[["A","$3\\tfrac{9}{17}\\text{ hours}$"],["B","$3\\tfrac{9}{13}\\text{ hours}$"],["C","$4\\text{ hours}$"],["D","$1.28\\text{ hours}$"]],"a":"B","s":"\u003cp>Net filling rate: $\\dfrac{1}{3} + \\dfrac{1}{5} - \\dfrac{1}{4} = \\dfrac{20 + 12 - 15}{60} = \\dfrac{17}{60}\\text{ tank/h}$\u003c/p>\u003cp>Time $= \\dfrac{60}{17} = 3.529\\text{ h} = 3\\tfrac{9}{17}\\text{ h}$\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed time is $\\approx 3.529\\text{ h}$ ($3\\tfrac{9}{17}\\text{ h}$), which matches option A. The keyed option B ($3\\tfrac{9}{13}\\text{ h} \\approx 3.69\\text{ h}$) differs by about 4.6% and cannot be reproduced from the given data. B is retained only as the keyed answer.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B (keyed; computed $\\approx 3.529\\text{ hours}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Find the term involving $x^7$ in the expansion of $(x - 3y)^{10}$.\u003c/p>","c":[["A","$-3240\\,x^7y^3$"],["B","$3240\\,x^7y^3$"],["C","$-1080\\,x^7y^3$"],["D","$1080\\,x^7y^3$"]],"a":"A","s":"\u003cp>For $x^7$, the power of $(-3y)$ is $10 - 7 = 3$, so $r = 3$.\u003c/p>\u003cp>$T = \\binom{10}{3}x^7(-3y)^3 = 120(-27)\\,x^7y^3 = -3240\\,x^7y^3$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($-3240\\,x^7y^3$)\u003c/p>"},{"t":"algebra","q":"\u003cp>How many straight lines are determined by $10$ distinct points, no three collinear?\u003c/p>","c":[["A","$20\\text{ lines}$"],["B","$90\\text{ lines}$"],["C","$100\\text{ lines}$"],["D","$45\\text{ lines}$"]],"a":"D","s":"\u003cp>Each pair of points determines one line.\u003c/p>\u003cp>$C(10,2) = \\dfrac{10 \\times 9}{2} = 45$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($45\\text{ lines}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Find the sum of an arithmetic progression having $11$ terms with the middle term equal to $18$.\u003c/p>","c":[["A","$176$"],["B","$198$"],["C","$209$"],["D","$216$"]],"a":"B","s":"\u003cp>In an AP with an odd number of terms, the middle term equals the average of all terms.\u003c/p>\u003cp>$S = n \\cdot a_{\\text{mid}} = 11(18) = 198$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($198$)\u003c/p>"},{"t":"algebra","q":"\u003cp>A stadium has $6$ gates. In how many ways can a person enter and leave (a) by any gate? (b) by a different gate?\u003c/p>","c":[["A","(a) $30$; (b) $36$"],["B","(a) $36$; (b) $15$"],["C","(a) $12$; (b) $30$"],["D","(a) $36$; (b) $30$"]],"a":"D","s":"\u003cp>(a) Any gate for both: $6 \\times 6 = 36$\u003c/p>\u003cp>(b) A different gate to leave: $6 \\times 5 = 30$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ((a) $36\\text{ ways}$; (b) $30\\text{ ways}$)\u003c/p>"},{"t":"algebra","q":"\u003cp>Find the middle term of the expansion $(\\sqrt{x} + \\sqrt{y})^{10}$.\u003c/p>","c":[["A","$252\\,x^2y^2$"],["B","$252\\sqrt{x^5y^5}$"],["C","$210\\,x^3y^2$"],["D","$210\\sqrt{x^5y^5}$"]],"a":"B","s":"\u003cp>With $n = 10$ there are 11 terms, so the middle term is the 6th ($r = 5$).\u003c/p>\u003cp>$T_6 = \\binom{10}{5}(\\sqrt{x})^5(\\sqrt{y})^5 = 252\\sqrt{x^5y^5}$\u003c/p>\u003cp>Choice D uses the wrong coefficient ($210 = \\binom{10}{4}$).\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($252\\sqrt{x^5y^5}$)\u003c/p>"}], KEY="fenris-quiz-sa1sdg-55";
+var SETDEF=25, QUICK=[10,25,50,100], GSEC0=20, RSEC0=6;
+var AUTO_MS=700, PASS=70, GRAPH_N=20, SLOW=90;
+var MODES={practice:["Practice","Instant feedback"],exam:["Exam","Score at the end"],flash:["Flash","Timed guess, reveal"],read:["Read","Answers shown"]};
+var TIERS=[[20,"LEGENDARY","max"],[15,"GODLIKE","max"],[10,"UNSTOPPABLE","fire"],[5,"ON FIRE","fire"],[3,"HOT STREAK","hot"]];
+/* G = settings + lifetime numbers (kept across sets); run = the current set (null = none) */
+var G={mode:"practice",shuf:"orig",size:SETDEF,gs:GSEC0,rs:RSEC0,auto:true,cols:false,used:{},cyc:1,life:{a:0,ok:0,best:0},hist:[]};
+var run=null,tmr=null,ftimer=null,autoT=null,timerEl=null,flashEl=null,flashBar=null,cmbEl=null,curPaint=null;
+var cFx="",cWas=0,fl={phase:"guess",end:0,dur:1,paused:false,left:0},ui={cs:false,cq:false,review:false,map:false};
+var app=document.getElementById("app");
+
+function mk(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function typeset(el){if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}catch(e){}}}
+function fmt(ms){var s=Math.max(0,Math.floor(ms/1000)),m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+function pct(ok,a){return a?Math.round(100*ok/a)+"%":"-";}
+function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function stopAll(){
+  if(tmr){clearInterval(tmr);tmr=null;}
+  if(ftimer){clearInterval(ftimer);ftimer=null;}
+  if(autoT){clearTimeout(autoT);autoT=null;}
+}
+
+/* ---------- saved progress (per device, in this browser) ---------- */
+/* [CHANGE #13] saved state is v:3 = {G: settings + lifetime numbers + used/cyc/hist, run: the current set}. Older saves are ignored. */
+function lsGet(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
+function lsSet(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function elapsed(){return run?(run.finished?run.fin:run.el+(run.t0?Date.now()-run.t0:0)):0;}
+function save(){
+  if(run&&!run.finished&&run.t0){run.el=elapsed();run.t0=Date.now();}
+  lsSet({v:3,G:G,run:run});
+}
+/* time spent on each question: banked when you leave it or answer it (practice/flash stop the clock at the first answer) */
+function bank(){
+  if(!run||run.cur==null)return;
+  var i=run.cur;
+  if(!run.ts[i])run.qt[i]=(run.qt[i]||0)+Math.min(Date.now()-run.qs,300000);
+  run.qs=Date.now();
+}
+
+/* ---------- sets: pick N questions not asked yet this round ---------- */
+function usedN(){return Object.keys(G.used).length;}
+function makeView(sess,m){
+  var idx=sess.slice().sort(function(a,b){return a-b;});
+  if(m==="q")return shuffleArr(idx);
+  if(m==="t"){
+    var g=Object.create(null),keys=[],out=[];
+    idx.forEach(function(i){var t=DATA[i].t;if(!g[t]){g[t]=[];keys.push(t);}g[t].push(i);});
+    shuffleArr(keys);
+    keys.forEach(function(k){out=out.concat(shuffleArr(g[k]));});
+    return out;
+  }
+  return idx;
+}
+function pickSet(n){
+  n=Math.max(1,Math.min(DATA.length,n|0));
+  var fresh=[],i;
+  for(i=0;i<DATA.length;i++)if(!G.used[i])fresh.push(i);
+  shuffleArr(fresh);
+  var take=fresh.slice(0,n);
+  if(take.length<n){
+    /* the round ran out: use what is left, start the next round, top up from questions not just taken */
+    var got={};
+    take.forEach(function(x){got[x]=1;});
+    G.used={};G.cyc++;
+    var rest=[];
+    for(i=0;i<DATA.length;i++)if(!got[i])rest.push(i);
+    shuffleArr(rest);
+    take=take.concat(rest.slice(0,n-take.length));
+  }
+  take.forEach(function(x){G.used[x]=1;});
+  return take;
+}
+function newRun(mode,sess,view,retry){
+  return {mode:mode,sess:sess,view:view,idx:0,picks:{},skip:{},tout:{},qt:{},ts:{},combo:0,best:0,el:0,t0:Date.now(),finished:false,fin:0,logged:false,retry:!!retry,gs:G.gs,rs:G.rs,cur:null,qs:0};
+}
+function startRun(mode,n){
+  stopAll();
+  var s=pickSet(n);
+  run=newRun(mode,s,makeView(s,G.shuf),false);
+  cFx="";ui.review=false;
+  save();show();window.scrollTo(0,0);
+}
+function validSess(s){
+  if(!Array.isArray(s)||!s.length||s.length>DATA.length)return false;
+  var seen={};
+  for(var k=0;k<s.length;k++){var x=s[k];if(typeof x!=="number"||x<0||x>=DATA.length||x%1!==0||seen[x])return false;seen[x]=1;}
+  return true;
+}
+function isPerm(v,s){
+  if(!Array.isArray(v)||!Array.isArray(s)||v.length!==s.length)return false;
+  var seen={},inS={},k;
+  for(k=0;k<s.length;k++)inS[s[k]]=1;
+  for(k=0;k<v.length;k++){var x=v[k];if(typeof x!=="number"||!inS[x]||seen[x])return false;seen[x]=1;}
+  return true;
+}
+function validRun(r){
+  if(!r||typeof r!=="object"||!MODES[r.mode]||!validSess(r.sess)||!isPerm(r.view,r.sess))return false;
+  ["picks","skip","tout","qt","ts"].forEach(function(k){if(!r[k]||typeof r[k]!=="object")r[k]={};});
+  r.idx=(typeof r.idx==="number"&&r.idx>=0&&r.idx<r.view.length)?r.idx:0;
+  r.combo=+r.combo||0;r.best=+r.best||0;r.el=+r.el||0;r.fin=+r.fin||0;
+  r.gs=Math.max(3,+r.gs||GSEC0);r.rs=Math.max(1,+r.rs||RSEC0);
+  r.finished=!!r.finished;r.logged=!!r.logged;r.retry=!!r.retry;
+  r.t0=Date.now();r.cur=null;r.qs=0;
+  return true;
+}
+(function load(){
+  var sv=lsGet();
+  if(!sv||sv.v!==3||!sv.G)return;
+  var g=sv.G;
+  if(MODES[g.mode])G.mode=g.mode;
+  if(["orig","q","t"].indexOf(g.shuf)>=0)G.shuf=g.shuf;
+  if(g.size>=1)G.size=g.size|0;
+  if(g.gs>=3)G.gs=+g.gs;
+  if(g.rs>=1)G.rs=+g.rs;
+  G.auto=g.auto!==false;G.cols=!!g.cols;
+  if(g.used&&typeof g.used==="object")Object.keys(g.used).forEach(function(k){var n=+k;if(n>=0&&n<DATA.length&&n%1===0)G.used[n]=1;});
+  if(typeof g.cyc==="number"&&g.cyc>=1)G.cyc=g.cyc;
+  if(g.life&&typeof g.life==="object"){G.life.a=+g.life.a||0;G.life.ok=+g.life.ok||0;G.life.best=+g.life.best||0;}
+  if(Array.isArray(g.hist))G.hist=g.hist.filter(function(h){return h&&typeof h.p==="number"&&typeof h.ok==="number"&&typeof h.n==="number";}).slice(-60);
+  if(validRun(sv.run))run=sv.run;
+  if(G.cols)document.body.className="cols";
+})();
+
+/* ---------- answers, combo streak, win rate ---------- */
+function answered(i){return !!(run.picks[i]||run.tout[i]);}
+function stats(){
+  var a=0,ok=0;
+  run.view.forEach(function(i){var p=run.picks[i];if(p){a++;if(p===DATA[i].a)ok++;}else if(run.tout[i])a++;});
+  return {n:run.view.length,a:a,ok:ok};
+}
+/* record: called ONCE per question on its first answer in Practice / Flash (a time-out or "Show answer" counts as wrong).
+   Exam adds to the lifetime numbers when the set is finished (see finish). */
+function record(i,ok){
+  cWas=run.combo;
+  G.life.a++;
+  if(ok){
+    G.life.ok++;run.combo++;
+    if(run.combo>run.best)run.best=run.combo;
+    if(run.combo>G.life.best)G.life.best=run.combo;
+    cFx="pop";
+  }else{run.combo=0;cFx=cWas>=2?"lost":"";}
+}
+function drawCombo(){
+  if(!cmbEl)return;
+  var fx=cFx;cFx="";
+  cmbEl.className="fq-combo";void cmbEl.offsetWidth;cmbEl.innerHTML="";
+  var c=run.combo,tier=null,k;
+  for(k=0;k<TIERS.length;k++){if(c>=TIERS[k][0]){tier=TIERS[k];break;}}
+  var left=mk("span");
+  if(fx==="lost"){cmbEl.className="fq-combo lost";left.innerHTML="<b>\ud83d\udca5 Combo broken at x"+cWas+"</b>";}
+  else if(c>0){
+    cmbEl.className="fq-combo"+(tier?" "+tier[2]:"")+(fx==="pop"?" pop":"");
+    left.innerHTML="<b>"+(c>=5?"\ud83d\udd25 ":"\u26a1 ")+"x"+c+"</b>"+(tier?" "+tier[1]:"");
+  }else{left.className="fq-muted";left.textContent="Combo x0 \u00b7 answer correctly to start a streak";}
+  cmbEl.appendChild(left);
+  var s=stats(),right=mk("span","fq-muted");
+  right.style.marginLeft="auto";
+  right.textContent=(s.a?pct(s.ok,s.a)+" ("+s.ok+"/"+s.a+")":"")+(run.best>0?(s.a?" \u00b7 ":"")+"best x"+run.best:"");
+  cmbEl.appendChild(right);
+}
+
+/* ---------- screen router ---------- */
+function show(){
+  if(!run){home();return;}
+  if(run.finished){results();return;}
+  if(!run.t0)run.t0=Date.now();
+  if(run.mode==="read"){readView();return;}
+  if(run.mode==="flash"){
+    while(run.idx<run.view.length&&answered(run.view[run.idx]))run.idx++;
+    if(run.idx>=run.view.length){finish();return;}
+  }
+  question();
+}
+function quit(){
+  bank();
+  if(run&&!run.finished){run.el=elapsed();run.t0=0;}
+  save();stopAll();home();window.scrollTo(0,0);
+}
+function nextOpen(){
+  var n=run.view.length;
+  for(var k=1;k<n;k++){var j=(run.idx+k)%n;if(!answered(run.view[j]))return j;}
+  return -1;
+}
+function advance(){
+  stopAll();
+  if(run.idx<run.view.length-1){run.idx++;question();}else finish();
+}
+function finish(){
+  if(!run||run.finished)return;
+  bank();
+  run.finished=true;run.fin=elapsed();
+  stopAll();
+  var s=stats();
+  if(run.mode==="exam"){   /* exam adds to the lifetime numbers only now */
+    run.view.forEach(function(i){if(run.picks[i]){G.life.a++;if(run.picks[i]===DATA[i].a)G.life.ok++;}});
+  }
+  if(!run.logged&&s.a>0){   /* a set with ZERO answers is not logged */
+    run.logged=true;
+    G.hist.push({w:Date.now(),ok:s.ok,n:s.n,p:100*s.ok/s.n,m:run.mode});
+    if(G.hist.length>60)G.hist=G.hist.slice(-60);
+  }
+  save();results();window.scrollTo(0,0);
+}
+
+/* ---------- question screen (Practice / Exam / Flash) ---------- */
+function question(){
+  stopAll();app.innerHTML="";
+  var mode=run.mode,flash=mode==="flash",practice=mode==="practice"||flash,exam=mode==="exam";
+  var i=run.view[run.idx],d=DATA[i];
+  bank();run.cur=i;run.qs=Date.now();
+  ui.cs=false;ui.cq=false;
+  var shownAt=Date.now();
+  if(flash){fl.phase="guess";fl.paused=false;fl.dur=run.gs*1000;fl.end=Date.now()+fl.dur;}
+  app.className="";
+
+  var head=mk("div","fq-head"),hl=mk("span","fq-hl");
+  hl.textContent=MODES[mode][0]+(run.retry?" (missed)":"")+" \u00b7 "+(run.idx+1)+" of "+run.view.length;
+  timerEl=mk("span","fq-timer");
+  head.appendChild(hl);head.appendChild(timerEl);app.appendChild(head);
+  var tickT=function(){if(!timerEl||!timerEl.isConnected)return;timerEl.textContent="Time "+fmt(elapsed());};
+  tickT();tmr=setInterval(tickT,1000);
+
+  var strip=mk("div","fq-strip"),segs=run.view.map(function(){var s=mk("div");strip.appendChild(s);return s;});
+  app.appendChild(strip);
+  function segColor(x){
+    if(practice&&answered(x))return run.picks[x]===DATA[x].a?"var(--ok)":"var(--bad)";
+    if(run.picks[x])return "var(--acc)";
+    if(run.skip[x])return "var(--orange)";
+    return "var(--bd)";
+  }
+
+  /* question map: built only while open */
+  var mapDet=null,nav=null,mapBtns=null,mapSum=null;
+  if(!flash){
+    mapDet=mk("details");if(ui.map)mapDet.open=true;
+    mapSum=mk("summary","fq-muted");mapDet.appendChild(mapSum);
+    mapDet.appendChild(mk("div","fq-muted",practice?"Green = correct, red = wrong, dashed = not answered, orange = skipped.":"Filled = answered, dashed = not answered, orange = skipped."));
+    nav=mk("div","fq-nav");mapDet.appendChild(nav);
+    app.appendChild(mapDet);
+  }
+  function mapState(x,j){
+    var c=[];
+    if(practice&&answered(x))c.push(run.picks[x]===DATA[x].a?"ok":"bad");
+    else if(run.picks[x])c.push("pick");
+    else if(run.skip[x])c.push("skip");
+    else c.push("todo");
+    if(j===run.idx)c.push("cur");
+    return c.join(" ");
+  }
+  function buildMap(){
+    if(mapBtns)return;
+    mapBtns=run.view.map(function(x,j){
+      var b=mk("button");b.type="button";b.textContent=String(j+1);
+      b.onclick=function(){run.idx=j;ui.review=false;question();};
+      nav.appendChild(b);return b;
+    });
+    paintMap();
+  }
+  function paintMap(){
+    var s=stats();
+    segs.forEach(function(g,j){g.style.background=segColor(run.view[j]);g.style.height=j===run.idx?"10px":"6px";});
+    if(!mapDet)return;
+    var skipN=0;run.view.forEach(function(x){if(!run.picks[x]&&!run.tout[x]&&run.skip[x])skipN++;});
+    mapSum.textContent="Question map: "+s.a+" answered, "+(s.n-s.a)+" not answered"+(skipN?" ("+skipN+" skipped)":"");
+    if(mapBtns)mapBtns.forEach(function(b,j){b.className=mapState(run.view[j],j);});
+  }
+  if(mapDet){mapDet.ontoggle=function(){ui.map=mapDet.open;if(mapDet.open)buildMap();};if(ui.map)buildMap();}
+
+  cmbEl=(practice)?mk("div","fq-combo"):null;
+  if(cmbEl)app.appendChild(cmbEl);
+
+  var qbox=mk("div","fq-qbox");
+  qbox.appendChild(mk("div","meta",d.t+" \u00b7 Q"+(i+1)));
+  qbox.appendChild(mk("div","q",d.q));
+  app.appendChild(qbox);
+
+  flashEl=null;flashBar=null;
+  if(flash){
+    flashEl=mk("div","fl-time");
+    var wrap=mk("div","fl-bar");flashBar=mk("div");wrap.appendChild(flashBar);
+    app.appendChild(flashEl);app.appendChild(wrap);
+  }
+
+  var btns=d.c.map(function(ch){
+    var l=ch[0],b=mk("button","fq-btn");b.type="button";
+    b.appendChild(mk("strong",null,l+"."));b.appendChild(mk("span",null,ch[1]));
+    b.onclick=function(){
+      if(Date.now()-shownAt<250)return;   /* ignore a stray double tap right after the question is drawn */
+      if(flash){
+        if(fl.phase!=="guess"||fl.paused)return;
+        run.picks[i]=l;bank();run.ts[i]=1;record(i,l===d.a);toReveal();return;
+      }
+      if(practice&&answered(i))return;
+      ui.cs=false;
+      if(exam){run.picks[i]=(run.picks[i]===l)?null:l;if(run.picks[i])delete run.skip[i];}
+      else{run.picks[i]=l;delete run.skip[i];bank();run.ts[i]=1;record(i,l===d.a);}
+      paint();
+      /* auto-next: a CORRECT first answer in Practice jumps to the next open question after a short pause */
+      if(practice&&!flash&&l===d.a&&G.auto){
+        var my=run.idx;
+        autoT=setTimeout(function(){
+          autoT=null;
+          if(!run||run.finished||!app.isConnected||run.idx!==my)return;
+          var nx=nextOpen();
+          if(nx<0)return;   /* nothing left open: stay, press Finish yourself */
+          cFx="pop";run.idx=nx;question();
+        },AUTO_MS);
+      }
+    };
+    app.appendChild(b);
+    return {b:b,l:l};
+  });
+  var fb=mk("div"),dyn=mk("div");
+  app.appendChild(fb);app.appendChild(dyn);
+
+  function drawDyn(){
+    save();
+    dyn.innerHTML="";
+    var left=[];
+    run.view.forEach(function(x,j){if(!answered(x))left.push(j);});
+    var lastQ=run.idx===run.view.length-1;
+    function chips(parent,list){
+      var c=mk("div","fq-nav");
+      list.slice(0,40).forEach(function(j){
+        var b=mk("button",run.skip[run.view[j]]?"skip":"todo");b.type="button";b.textContent=String(j+1);
+        b.onclick=function(){run.idx=j;ui.review=false;question();};
+        c.appendChild(b);
+      });
+      parent.appendChild(c);
+      if(list.length>40)parent.appendChild(mk("div","fq-muted","+"+(list.length-40)+" more"));
+    }
+    if(!flash&&left.length&&(ui.review||lastQ)){
+      var warn=mk("div","fq-notice");
+      warn.appendChild(mk("div",null,left.length===1?"1 question is not answered yet.":left.length+" questions are not answered yet."));
+      chips(warn,left);dyn.appendChild(warn);
+    }
+    var sk=[];
+    run.view.forEach(function(x,j){if(!run.picks[x]&&!run.tout[x]&&run.skip[x])sk.push(j);});
+    if(!flash&&sk.length&&!(left.length&&(ui.review||lastQ))){
+      var sb=mk("div","fq-notice");
+      sb.appendChild(mk("div",null,"Skipped ("+sk.length+"): tap to go back"));
+      chips(sb,sk);dyn.appendChild(sb);
+    }
+    var ctl=mk("div","fq-row");ctl.style.marginTop="12px";dyn.appendChild(ctl);
+    function btn(text,fn,title){var b=mk("button","tb");b.type="button";b.textContent=text;if(title)b.title=title;b.onclick=fn;ctl.appendChild(b);return b;}
+    var un=left.length;
+    if(ui.cs){
+      ctl.appendChild(mk("span",null,un?"Submit with "+un+" unanswered? They count as wrong.":"Submit now? Answers can't be changed afterwards."));
+      btn("Yes, submit",function(){finish();});
+      btn("Cancel",function(){ui.cs=false;drawDyn();});
+      return;
+    }
+    if(ui.cq){
+      var nAns=stats().a;
+      ctl.appendChild(mk("span",null,"Quit this set?"));
+      btn("Cancel",function(){
+        if(flash&&fl.paused){fl.end=Date.now()+fl.left;fl.paused=false;}
+        ui.cq=false;drawDyn();
+      });
+      btn("Quit (resume later)",quit);
+      if(nAns>0){
+        var fin=btn(un?"Finish and score ("+un+" unanswered)":"Finish and score",function(){
+          if(un&&!fin.dataset.armed){fin.dataset.armed="1";fin.textContent="Tap again: "+un+" unanswered count as wrong";return;}
+          finish();
+        });
+      }else ctl.appendChild(mk("span","fq-muted","Nothing answered yet, so there is no score to record."));
+      return;
+    }
+    if(flash){
+      btn(fl.paused?"\u25b6 Resume":"\u23f8 Pause",function(){
+        if(fl.paused){fl.end=Date.now()+fl.left;fl.paused=false;}
+        else{fl.left=Math.max(0,fl.end-Date.now());fl.paused=true;}
+        drawDyn();tickF();
+      });
+      btn(fl.phase==="guess"?"Show answer":"Next \u25b6",function(){if(fl.phase==="guess")toReveal();else advance();});
+      btn("\u2715",function(){
+        if(!fl.paused){fl.left=Math.max(0,fl.end-Date.now());fl.paused=true;}
+        ui.cq=true;drawDyn();
+      },"Quit");
+      return;
+    }
+    var prev=btn("\u2190",function(){run.idx--;ui.review=false;question();},"Previous");
+    prev.disabled=run.idx===0;
+    var next=btn("\u2192",function(){run.idx++;ui.review=false;question();},"Next");
+    next.disabled=lastQ;
+    var others=left.filter(function(j){return j!==run.idx;});
+    var skip=btn("Skip",function(){
+      if(answered(i)||!others.length)return;
+      run.skip[i]=1;
+      var after=others.filter(function(j){return j>run.idx;})[0];
+      run.idx=after!==undefined?after:others[0];
+      ui.review=false;question();
+    });
+    skip.disabled=!(!answered(i)&&others.length);
+    if(practice){
+      btn(G.auto?"Auto-next: on":"Auto-next: off",function(){G.auto=!G.auto;if(autoT){clearTimeout(autoT);autoT=null;}drawDyn();},"After a correct answer, go to the next question automatically");
+    }
+    btn("\u2715",function(){ui.cq=true;ui.cs=false;drawDyn();},"Quit");
+    var f=btn(un?(practice?"Finish":"Submit")+" ("+un+" unanswered)":(practice?"Finish":"Submit"),function(){ui.cs=true;drawDyn();});
+    f.style.marginLeft="auto";
+  }
+  function paint(){
+    var ans=answered(i),shown=practice&&(flash?fl.phase==="reveal":ans);
+    btns.forEach(function(x){
+      x.b.className="fq-btn";
+      x.b.disabled=(flash&&fl.phase!=="guess")||(practice&&ans&&!flash);
+      if(shown){if(x.l===d.a)x.b.className+=" ok";else if(x.l===run.picks[i])x.b.className+=" bad";}
+      else if(run.picks[i]===x.l)x.b.className+=" pick";
+    });
+    fb.innerHTML="";
+    if(exam)fb.appendChild(mk("div","fq-muted","Tap the selected choice again to clear it. Not final until you submit."));
+    if(shown){
+      var r=mk("div","fq-res");
+      if(run.picks[i]===d.a){r.textContent="Correct.";r.className+=" good";}
+      else{r.textContent=(run.picks[i]?"Incorrect. ":(run.tout[i]?"Time's up. ":"Not answered. "))+"Answer: "+d.a;r.className+=" nope";}
+      fb.appendChild(r);
+      if(d.s){
+        var det=mk("details","fq-sol");if(flash)det.open=true;
+        det.appendChild(mk("summary",null,"Solution"));det.appendChild(mk("div",null,d.s));
+        fb.appendChild(det);typeset(fb);
+      }
+    }
+    drawCombo();paintMap();drawDyn();
+  }
+  curPaint=paint;
+  paint();
+  typeset(app);
+  if(flash){ftimer=setInterval(tickF,250);tickF();}
+}
+function toReveal(){
+  var i=run.view[run.idx];
+  if(!run.picks[i]){run.tout[i]=1;bank();run.ts[i]=1;record(i,false);}
+  fl.phase="reveal";fl.paused=false;fl.dur=run.rs*1000;fl.end=Date.now()+fl.dur;
+  if(curPaint)curPaint();
+  tickF();
+}
+function tickF(){
+  if(!run||run.mode!=="flash"||!flashEl||!flashEl.isConnected){if(ftimer){clearInterval(ftimer);ftimer=null;}return;}
+  var left=fl.paused?fl.left:fl.end-Date.now();
+  flashEl.textContent=(fl.phase==="guess"?"Guess: ":"Next in ")+Math.max(0,Math.ceil(left/1000))+"s"+(fl.paused?" \u00b7 paused":"");
+  flashBar.style.width=Math.max(0,Math.min(100,100*left/fl.dur))+"%";
+  if(fl.paused||left>0)return;
+  if(fl.phase==="guess")toReveal();else advance();
+}
+
+/* ---------- results screen ---------- */
+function reviewItem(parent,i,num){
+  var d=DATA[i],det=mk("details");
+  var sm=mk("summary","fq-muted");
+  sm.textContent="Q"+num+" \u00b7 "+d.t+" \u00b7 you: "+(run.picks[i]||"none")+" \u00b7 answer: "+d.a+" \u00b7 "+Math.round((run.qt[i]||0)/1000)+"s";
+  det.appendChild(sm);
+  var done=false;
+  det.ontoggle=function(){
+    if(!det.open||done)return;done=true;
+    det.appendChild(mk("div","q",d.q));
+    d.c.forEach(function(ch){var row=mk("div",null,"<strong>"+ch[0]+".</strong> "+ch[1]);if(ch[0]===d.a)row.style.fontWeight="600";det.appendChild(row);});
+    if(d.s)det.appendChild(mk("div","fq-sol",d.s));
+    typeset(det);
+  };
+  parent.appendChild(det);
+}
+function results(){
+  stopAll();app.innerHTML="";app.className="";
+  var v=run.view,n=v.length,ok=0,miss=[],byT={},totT=0;
+  v.forEach(function(i){
+    var t=DATA[i].t,o=byT[t]||(byT[t]={ok:0,n:0,ms:0});
+    o.n++;o.ms+=run.qt[i]||0;totT+=run.qt[i]||0;
+    if(run.picks[i]===DATA[i].a){ok++;o.ok++;}else miss.push(i);
+  });
+  var s=stats();
+  app.appendChild(mk("h3",null,MODES[run.mode][0]+(run.retry?" (missed)":"")+": "+ok+" of "+n+" ("+Math.round(100*ok/n)+"%)"));
+  app.appendChild(mk("div","fq-muted","Time "+fmt(run.fin)+" \u00b7 avg per question "+fmt(Math.round(totT/n))));
+  app.appendChild(mk("div","fq-muted","Win rate: "+s.ok+"/"+s.a+" answered ("+pct(s.ok,s.a)+")"+(run.mode!=="exam"&&run.best?" \u00b7 Best combo x"+run.best:"")));
+  var tb=mk("table"),hr=mk("tr");
+  ["Topic","Correct","Items","%","Avg time"].forEach(function(h){hr.appendChild(mk("th",null,h));});
+  tb.appendChild(hr);
+  Object.keys(byT).sort(function(a,b){return byT[a].ok/byT[a].n-byT[b].ok/byT[b].n;}).forEach(function(t){
+    var o=byT[t],r=mk("tr");
+    [t,String(o.ok),String(o.n),Math.round(100*o.ok/o.n)+"%",fmt(Math.round(o.ms/o.n))].forEach(function(x){var c=mk("td");c.textContent=x;r.appendChild(c);});
+    tb.appendChild(r);
+  });
+  app.appendChild(tb);
+  var slow=v.filter(function(i){return run.picks[i]===DATA[i].a&&(run.qt[i]||0)>SLOW*1000;}).sort(function(a,b){return run.qt[b]-run.qt[a];});
+  if(slow.length){
+    app.appendChild(mk("h4",null,"Correct but slow (over "+SLOW+"s): "+slow.length));
+    slow.slice(0,15).forEach(function(i){var r=mk("div");r.textContent="Q"+(v.indexOf(i)+1)+" \u00b7 "+DATA[i].t+" \u00b7 "+Math.round(run.qt[i]/1000)+"s";app.appendChild(r);});
+  }
+  if(miss.length){
+    app.appendChild(mk("h4",null,"To review ("+miss.length+")"));
+    miss.forEach(function(i){reviewItem(app,i,v.indexOf(i)+1);});
+  }
+  var ctl=mk("div","fq-row");ctl.style.marginTop="12px";
+  if(miss.length){
+    var rb=mk("button","tb");rb.type="button";rb.textContent="Retry missed";
+    rb.onclick=function(){
+      var m=run.mode==="read"?"practice":run.mode,vv=run.view.filter(function(i){return miss.indexOf(i)>=0;});
+      run=newRun(m,vv.slice(),vv,true);cFx="";ui.review=false;save();show();window.scrollTo(0,0);
+    };
+    ctl.appendChild(rb);
+  }
+  var nb=mk("button","tb on");nb.type="button";nb.textContent="Next set";
+  nb.onclick=function(){run=null;save();home();window.scrollTo(0,0);};
+  ctl.appendChild(nb);
+  app.appendChild(ctl);
+  typeset(app);
+}
+
+/* ---------- Read view (every answer and solution shown, can be printed) ---------- */
+function readView(){
+  stopAll();app.innerHTML="";app.className="read";
+  var head=mk("div","fq-row noprint");
+  var t=mk("span","fq-muted");t.textContent="Read \u00b7 "+run.view.length+" questions";head.appendChild(t);
+  function btn(text,fn){var b=mk("button","tb");b.type="button";b.textContent=text;b.onclick=fn;head.appendChild(b);return b;}
+  btn("Home",function(){app.className="";quit();});
+  btn("Print",function(){window.print();});
+  var lab=mk("label","fq-muted"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!G.cols;
+  cb.onchange=function(){G.cols=cb.checked;document.body.className=G.cols?"cols":"";save();};
+  lab.appendChild(cb);lab.appendChild(document.createTextNode(" 2 columns (print)"));head.appendChild(lab);
+  app.appendChild(head);
+  var last=null;
+  run.view.forEach(function(i,j){
+    var d=DATA[i];
+    if(G.shuf==="t"&&d.t!==last){last=d.t;var h=mk("h2","th");h.textContent=last;app.appendChild(h);}
+    var c=mk("section","fq-qc");
+    c.appendChild(mk("div","meta","Q"+(j+1)+" \u00b7 "+d.t));
+    c.appendChild(mk("div","q",d.q));
+    d.c.forEach(function(ch){
+      var b=mk("div","fq-btn"+(ch[0]===d.a?" ok":""));
+      b.appendChild(mk("strong",null,ch[0]+"."));b.appendChild(mk("span",null,ch[1]));c.appendChild(b);
+    });
+    c.appendChild(mk("div","fq-res","Answer: "+d.a));
+    if(d.s){var det=mk("details","fq-sol");det.open=true;det.appendChild(mk("summary",null,"Solution"));det.appendChild(mk("div",null,d.s));c.appendChild(det);}
+    app.appendChild(c);
+  });
+  save();typeset(app);
+}
+
+/* ---------- home (dashboard + setup) ---------- */
+function drawGraph(slot){
+  var rows=G.hist;
+  if(!rows.length){slot.appendChild(mk("div","fq-muted fq-center","No scores yet. Finish a set and it shows up here."));return;}
+  var rec=rows.slice(-GRAPH_N);
+  var stt=mk("div","fq-stats");
+  function st(label,val){var dd=mk("div","fq-stat");var b=mk("b");b.textContent=val;var sp=mk("span","fq-muted");sp.textContent=label;dd.appendChild(b);dd.appendChild(sp);stt.appendChild(dd);}
+  var sum=0,best=0;
+  rec.forEach(function(r){sum+=r.p;if(r.p>best)best=r.p;});
+  st("last",Math.round(rec[rec.length-1].p)+"%");
+  st("avg (last "+rec.length+")",Math.round(sum/rec.length)+"%");
+  st("best",Math.round(best)+"%");
+  st("win rate",pct(G.life.ok,G.life.a));
+  st("sets logged",String(rows.length));
+  slot.appendChild(stt);
+  var W=320,H=84,PL=26,PR=10,PT=8,PB=8,NS="http://www.w3.org/2000/svg";
+  var svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.setAttribute("style","width:100%;max-width:380px;height:auto;display:block;margin:6px auto");
+  function x(i){return rec.length===1?(PL+W-PR)/2:PL+i*(W-PL-PR)/(rec.length-1);}
+  function y(vv){return PT+(100-vv)/100*(H-PT-PB);}
+  function add(tag,attrs,style){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(style)e.setAttribute("style",style);svg.appendChild(e);return e;}
+  var defs=add("defs",{});
+  var grad=document.createElementNS(NS,"linearGradient");
+  grad.setAttribute("id","fqGrad");grad.setAttribute("x1","0");grad.setAttribute("y1","0");grad.setAttribute("x2","0");grad.setAttribute("y2","1");
+  [["0",".35"],["1","0"]].forEach(function(p){var s=document.createElementNS(NS,"stop");s.setAttribute("offset",p[0]);s.setAttribute("style","stop-color:var(--acc);stop-opacity:"+p[1]);grad.appendChild(s);});
+  defs.appendChild(grad);
+  [0,50,100].forEach(function(vv){
+    add("line",{x1:PL,x2:W-PR,y1:y(vv),y2:y(vv)},"stroke:var(--bd);stroke-width:1");
+    var lb=add("text",{x:PL-4,y:y(vv)+3,"text-anchor":"end","font-size":8},"fill:var(--mut)");lb.textContent=String(vv);
+  });
+  add("line",{x1:PL,x2:W-PR,y1:y(PASS),y2:y(PASS)},"stroke:var(--orange);stroke-width:1;stroke-dasharray:3 3;opacity:.8");
+  var pl=add("text",{x:PL-4,y:y(PASS)+3,"text-anchor":"end","font-size":8},"fill:var(--orange)");pl.textContent=String(PASS);
+  var pts=rec.map(function(r,i){return x(i)+","+y(r.p);});
+  if(rec.length>1)add("polygon",{points:x(0)+","+y(0)+" "+pts.join(" ")+" "+x(rec.length-1)+","+y(0)},"fill:url(#fqGrad);stroke:none");
+  add("polyline",{points:pts.join(" "),fill:"none"},"stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round");
+  rec.forEach(function(r,i){
+    var lastD=i===rec.length-1,good=r.p>=PASS;
+    var c=add("circle",{cx:x(i),cy:y(r.p),r:lastD?4.5:3},"fill:"+(good?"var(--ok)":"var(--orange)")+";stroke:"+(lastD?"var(--bg)":"none")+";stroke-width:"+(lastD?1.5:0));
+    var tt=document.createElementNS(NS,"title");
+    tt.textContent=new Date(r.w).toLocaleString()+" \u00b7 "+(MODES[r.m]?MODES[r.m][0]:"")+" \u00b7 "+r.ok+"/"+r.n+" ("+Math.round(r.p)+"%)";
+    c.appendChild(tt);
+  });
+  slot.appendChild(svg);
+  slot.appendChild(mk("div","fq-muted fq-center","Dashed line = "+PASS+"% \u00b7 green = pass \u00b7 orange = below. Tap a dot for details."));
+}
+function home(){
+  stopAll();app.innerHTML="";app.className="";
+  var tot=DATA.length,left=tot-usedN();
+  app.appendChild(mk("div","fq-muted fq-center","<b>"+tot+"</b> questions in the bank \u00b7 Round "+G.cyc+": "+(tot-left)+" asked, "+left+" not asked yet"));
+  if(run&&!run.finished){
+    var s=stats();
+    var nb=mk("div","fq-notice");
+    nb.appendChild(mk("div",null,"Unfinished set: "+MODES[run.mode][0]+(run.retry?" (missed)":"")+" \u00b7 "+s.a+" of "+s.n+" answered"));
+    var rr=mk("div","fq-row");
+    var rs=mk("button","tb");rs.type="button";rs.textContent="Resume";
+    rs.onclick=function(){run.t0=Date.now();show();window.scrollTo(0,0);};
+    var ds=mk("button","tb");ds.type="button";ds.textContent="Discard";
+    ds.onclick=function(){if(ds.textContent==="Discard"){ds.textContent="Really discard?";return;}run=null;save();home();};
+    rr.appendChild(rs);rr.appendChild(ds);nb.appendChild(rr);app.appendChild(nb);
+  }
+  app.appendChild(mk("div","fq-h",null)).textContent="Recent scores";
+  var slot=mk("div");app.appendChild(slot);drawGraph(slot);
+
+  var setup=mk("div","fq-setup");app.appendChild(setup);
+  function row(label){var r=mk("div","fq-row"),sp=mk("span","fq-rl");sp.textContent=label;r.appendChild(sp);setup.appendChild(r);return r;}
+  var mr=row("Mode"),grid=mk("div","fq-grid");mr.appendChild(grid);
+  var cards={};
+  var flashRow=null;
+  function sync(){
+    Object.keys(cards).forEach(function(k){cards[k].className="fq-card"+(G.mode===k?" on":"");});
+    if(flashRow)flashRow.style.display=G.mode==="flash"?"":"none";
+  }
+  Object.keys(MODES).forEach(function(k){
+    var b=mk("button","fq-card");b.type="button";
+    b.appendChild(mk("span","fq-ct",MODES[k][0]));b.appendChild(mk("span","fq-cd",MODES[k][1]));
+    b.onclick=function(){G.mode=k;sync();save();};
+    cards[k]=b;grid.appendChild(b);
+  });
+  var qr=row("Questions"),inp=document.createElement("input");
+  inp.type="number";inp.min="1";inp.max=String(tot);inp.value=String(Math.min(tot,G.size));
+  qr.appendChild(inp);
+  QUICK.forEach(function(q){
+    if(q>tot)return;
+    var b=mk("button","tb");b.type="button";b.textContent=String(q);b.onclick=function(){inp.value=String(q);};qr.appendChild(b);
+  });
+  var allb=mk("button","tb");allb.type="button";allb.textContent="All "+tot;allb.onclick=function(){inp.value=String(tot);};qr.appendChild(allb);
+  var or=row("Order"),osel=document.createElement("select");
+  [["orig","Original order"],["q","Shuffle questions"],["t","Shuffle topics"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];osel.appendChild(op);});
+  osel.value=G.shuf;osel.onchange=function(){G.shuf=osel.value;save();};or.appendChild(osel);
+  flashRow=row("Guess sec");
+  var gI=document.createElement("input");gI.type="number";gI.min="3";gI.value=String(G.gs);flashRow.appendChild(gI);
+  flashRow.appendChild(mk("span","fq-muted","then reveal for"));
+  var rI=document.createElement("input");rI.type="number";rI.min="1";rI.value=String(G.rs);flashRow.appendChild(rI);
+  flashRow.appendChild(mk("span","fq-muted","sec"));
+  sync();
+  var adv=mk("details");adv.style.margin="6px 0";
+  adv.appendChild(mk("summary","fq-muted","More options (round, win rate)"));
+  var ar=mk("div","fq-row");adv.appendChild(ar);
+  var rb=mk("button","tb");rb.type="button";rb.textContent="Restart round";
+  rb.onclick=function(){if(confirm("Mark every question as not asked yet and start again from Round 1?")){G.used={};G.cyc=1;save();home();}};
+  var wb=mk("button","tb");wb.type="button";wb.textContent="Reset win rate and scores";
+  wb.onclick=function(){if(confirm("Clear the lifetime win rate, best combo and the score graph?")){G.life={a:0,ok:0,best:0};G.hist=[];save();home();}};
+  ar.appendChild(rb);ar.appendChild(wb);setup.appendChild(adv);
+  var msg=mk("div","fq-muted"),go=mk("button","tb on");
+  go.type="button";go.textContent="Start set";go.style.marginTop="6px";
+  go.onclick=function(){
+    var n=parseInt(inp.value,10);
+    if(!(n>=1)){msg.textContent="Type a number from 1 to "+tot+".";return;}
+    if(run&&!run.finished&&!confirm("You have an unfinished set. Start a new one and discard it?"))return;
+    G.size=Math.min(n,tot);G.gs=Math.max(3,parseInt(gI.value,10)||GSEC0);G.rs=Math.max(1,parseInt(rI.value,10)||RSEC0);
+    startRun(G.mode,G.size);
+  };
+  setup.appendChild(go);setup.appendChild(msg);
+  save();
+}
+
+window.addEventListener("load",function(){typeset(app);});
+show();
+</script></body></html>
